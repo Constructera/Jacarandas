@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jacarandas Portenta · Presentación de mercado</title>
+  <title>Jacarandas Portenta · Estudio de mercado</title>
   <style>
     :root {
-      --paper: #fbfaf6;
-      --paper-2: #f3efe7;
-      --ink: #1f211d;
-      --ink-2: #3b3b35;
-      --muted: #767168;
-      --line: #dfd8ca;
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --soft: #f4f0e8;
+      --soft-2: #eef1ec;
+      --ink: #20201d;
+      --muted: #6f6b62;
+      --line: #ded8cd;
       --olive: #2e6f40;
-      --olive-2: #1f4d2e;
-      --brass: #9c7a3d;
-      --clay: #9f5f45;
-      --graphite: #232722;
-      --white: #ffffff;
-      --shadow: 0 22px 60px rgba(29, 31, 27, 0.10);
+      --olive-dark: #214d31;
+      --stone: #8d887f;
+      --warn: #9a6b1e;
+      --shadow: 0 18px 45px rgba(37, 39, 34, 0.08);
       --radius: 8px;
     }
 
@@ -28,354 +27,229 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-snap-type: y proximity;
     }
 
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
+      background: var(--bg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     a {
-      color: inherit;
+      color: var(--olive-dark);
       text-decoration: none;
     }
 
-    button,
-    input,
-    select {
-      font: inherit;
+    a:hover {
+      text-decoration: underline;
     }
 
-    .deck-nav {
-      position: fixed;
-      inset: 12px 12px auto;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .brand-pill,
-    .nav-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 42px;
-      padding: 6px;
-      border: 1px solid rgba(223, 216, 202, 0.9);
-      border-radius: 999px;
-      background: rgba(251, 250, 246, 0.84);
-      box-shadow: 0 10px 30px rgba(29,31,27,0.08);
-      backdrop-filter: blur(16px);
-      pointer-events: auto;
-    }
-
-    .brand-pill {
-      padding: 8px 13px;
-      color: var(--olive-2);
-      font-size: 0.78rem;
-      font-weight: 850;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    .nav-pills a {
-      display: inline-grid;
-      place-items: center;
-      min-width: 34px;
-      min-height: 30px;
-      padding: 0 10px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .nav-pills a:hover,
-    .nav-pills a:focus-visible {
-      background: var(--olive);
-      color: var(--white);
-      outline: none;
-    }
-
-    .slide {
-      min-height: 100svh;
-      scroll-snap-align: start;
-      padding: 74px 0 34px;
-      display: grid;
-      align-items: stretch;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
+    .page {
+      min-height: 100vh;
     }
 
     .wrap {
-      width: min(1180px, calc(100% - 28px));
+      width: min(1160px, calc(100% - 32px));
       margin: 0 auto;
     }
 
+    .hero {
+      padding: 48px 0 30px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.8), rgba(251,250,247,1)),
+        radial-gradient(circle at top right, rgba(46,111,64,0.09), transparent 34%);
+    }
+
     .eyebrow {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       color: var(--olive);
       font-size: 0.78rem;
-      font-weight: 850;
+      font-weight: 700;
       letter-spacing: 0;
       text-transform: uppercase;
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1,
-    h2,
-    h3 {
+    h1, h2, h3 {
+      margin: 0;
       letter-spacing: 0;
-      line-height: 1.02;
+      line-height: 1.08;
     }
 
     h1 {
-      margin-bottom: 18px;
-      font-size: clamp(2.35rem, 11vw, 7rem);
-      font-weight: 830;
-      max-width: 900px;
+      max-width: 820px;
+      font-size: clamp(2.25rem, 7vw, 5rem);
+      font-weight: 760;
     }
 
     h2 {
-      margin-bottom: 14px;
-      font-size: clamp(2rem, 7vw, 4.7rem);
-      font-weight: 820;
+      font-size: clamp(1.65rem, 4vw, 2.65rem);
+      font-weight: 720;
     }
 
     h3 {
-      margin-bottom: 8px;
       font-size: 1rem;
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    .lead {
-      max-width: 760px;
+    .subtitle {
+      max-width: 740px;
+      margin: 18px 0 0;
       color: var(--muted);
-      font-size: clamp(1.02rem, 3vw, 1.35rem);
-    }
-
-    .horizontal-stage {
-      width: 100%;
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-    }
-
-    .horizontal-stage::-webkit-scrollbar {
-      display: none;
-    }
-
-    .h-page {
-      flex: 0 0 100%;
-      min-height: calc(100svh - 108px);
-      scroll-snap-align: start;
-      display: grid;
-      align-items: center;
-      padding-bottom: 16px;
+      font-size: clamp(1.02rem, 2vw, 1.25rem);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(290px, 0.9fr);
-      gap: 18px;
-      align-items: stretch;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
     }
 
-    .hero-copy {
-      min-height: 640px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(22px, 5vw, 44px);
-      border: 1px solid rgba(223,216,202,0.85);
-      border-radius: var(--radius);
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.96), rgba(244,239,229,0.92)),
-        linear-gradient(180deg, rgba(46,111,64,0.09), transparent 54%);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-copy .lead {
-      margin-bottom: 0;
-    }
-
-    .hero-side {
-      min-height: 640px;
-      display: grid;
-      grid-template-rows: 1.1fr 0.9fr;
-      gap: 14px;
-    }
-
-    .price-statement,
-    .market-snapshot,
-    .roi-card,
-    .option-card,
-    .analysis-panel,
-    .proposal-card,
-    .note-card {
+    .metric,
+    .summary-card,
+    .property-card,
+    .roi-panel,
+    .external-card {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--white);
+      background: var(--surface);
       box-shadow: var(--shadow);
-    }
-
-    .price-statement {
-      padding: clamp(20px, 4vw, 34px);
-      color: var(--white);
-      background:
-        linear-gradient(160deg, rgba(35,39,34,0.98), rgba(30,77,46,0.94)),
-        linear-gradient(90deg, rgba(156,122,61,0.35), transparent);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .price-statement span,
-    .label {
-      display: block;
-      color: rgba(255,255,255,0.74);
-      font-size: 0.74rem;
-      font-weight: 850;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    .price-statement strong {
-      display: block;
-      margin: 12px 0;
-      font-size: clamp(2.3rem, 9vw, 5.7rem);
-      line-height: 0.92;
-      letter-spacing: 0;
-    }
-
-    .price-statement p {
-      margin-bottom: 0;
-      color: rgba(255,255,255,0.78);
-    }
-
-    .market-snapshot {
-      padding: 18px;
-      background: #fffdf8;
-    }
-
-    .mini-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
     }
 
     .metric {
-      min-height: 106px;
-      padding: 15px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper-2);
+      min-height: 126px;
+      padding: 18px;
     }
 
     .metric span,
+    .meta-label,
     .field label,
-    .mini-label {
+    .table-label {
       display: block;
       color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 850;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0;
       text-transform: uppercase;
     }
 
     .metric strong {
       display: block;
-      margin-top: 9px;
+      margin-top: 10px;
       color: var(--ink);
-      font-size: 1.24rem;
-      line-height: 1.1;
+      font-size: 1.38rem;
+      line-height: 1.12;
     }
 
-    .panel-tabs {
+    .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid #d9d0bc;
+      border-radius: var(--radius);
+      color: #4e4737;
+      background: #faf4e6;
+      font-size: 0.95rem;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
       display: flex;
       gap: 8px;
-      margin-top: 18px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      padding: 10px 0;
     }
 
-    .panel-tabs a,
-    .action,
-    button {
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .nav a,
+    button,
+    .link-button {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 0 14px;
-      background: var(--white);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 820;
+      font: inherit;
+      font-weight: 700;
+      line-height: 1;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .panel-tabs a.primary,
-    .action.primary {
-      border-color: var(--olive);
+    .nav a {
+      padding: 10px 13px;
+      font-size: 0.88rem;
+    }
+
+    .nav a:hover,
+    button:hover,
+    .link-button:hover {
+      border-color: rgba(46,111,64,0.45);
+      color: var(--olive-dark);
+      text-decoration: none;
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      max-width: 650px;
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .summary-card {
+      padding: 20px;
+      min-height: 174px;
+      background: linear-gradient(180deg, #fff, var(--soft));
+    }
+
+    .summary-card .number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      color: #fff;
       background: var(--olive);
-      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 800;
     }
 
-    .panel-tabs a:hover,
-    .action:hover,
-    button:hover {
-      border-color: var(--olive);
-      color: var(--olive-2);
+    .summary-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
     }
 
-    .panel-tabs a.primary:hover,
-    .action.primary:hover {
-      color: var(--white);
-      background: var(--olive-2);
-    }
-
-    .roi-shell {
+    .controls {
       display: grid;
-      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .roi-card {
-      padding: clamp(18px, 4vw, 32px);
-    }
-
-    .roi-card.dark {
-      color: var(--white);
-      background: var(--graphite);
-    }
-
-    .roi-card.dark .lead,
-    .roi-card.dark .field label {
-      color: rgba(255,255,255,0.70);
-    }
-
-    .roi-inputs {
-      display: grid;
-      gap: 13px;
-      margin-top: 24px;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
     }
 
     .field {
@@ -383,15 +257,230 @@
       gap: 7px;
     }
 
-    input,
-    select {
+    select,
+    input {
       width: 100%;
-      min-height: 46px;
-      border: 1px solid rgba(223,216,202,0.92);
+      min-height: 42px;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 0 12px;
-      background: var(--white);
+      background: var(--surface);
       color: var(--ink);
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    select:focus,
+    input:focus,
+    button:focus-visible,
+    .link-button:focus-visible,
+    .nav a:focus-visible {
+      outline: 3px solid rgba(46,111,64,0.18);
+      border-color: var(--olive);
+    }
+
+    .table-shell {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      color: #4c4a45;
+      background: #f7f4ec;
+      font-size: 0.74rem;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: #34332f;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .money {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 5px 9px;
+      border: 1px solid rgba(46,111,64,0.22);
+      border-radius: 999px;
+      background: var(--soft-2);
+      color: var(--olive-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.warn {
+      border-color: rgba(154,107,30,0.28);
+      background: #fbefd5;
+      color: var(--warn);
+    }
+
+    .badge.direct {
+      border-color: rgba(92,96,86,0.25);
+      background: #f0eee9;
+      color: #575a50;
+    }
+
+    .badge.dup {
+      border-color: rgba(92,74,46,0.28);
+      background: #f6ead8;
+      color: #72512c;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .gallery-grid,
+    .external-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .property-card,
+    .external-card {
+      overflow: hidden;
+    }
+
+    .visual-placeholder {
+      min-height: 186px;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(46,111,64,0.09), transparent 38%),
+        linear-gradient(180deg, #f5f1e7, #ece8df);
+      color: #6b6457;
+      font-size: 0.92rem;
+      font-weight: 750;
+      text-align: center;
+    }
+
+    .property-body,
+    .external-card {
+      padding: 18px;
+    }
+
+    .property-title {
+      min-height: 44px;
+      margin: 9px 0 14px;
+      font-size: 1.02rem;
+      line-height: 1.25;
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .price-line strong {
+      font-size: 1.32rem;
+      line-height: 1.1;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin: 14px 0 16px;
+      color: #3a3935;
+      font-size: 0.92rem;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 13px;
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .link-button:hover {
+      background: var(--olive-dark);
+      color: #fff;
+    }
+
+    .external-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #f6f3eb;
+    }
+
+    .external-card {
+      box-shadow: none;
+      background: #fffdf8;
+    }
+
+    .roi-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .roi-panel {
+      padding: 20px;
+    }
+
+    .roi-inputs {
+      display: grid;
+      gap: 13px;
     }
 
     .roi-results {
@@ -401,421 +490,68 @@
     }
 
     .result {
-      min-height: 150px;
+      min-height: 112px;
       padding: 18px;
-      border: 1px solid rgba(255,255,255,0.13);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255,255,255,0.07);
-    }
-
-    .result .mini-label {
-      color: rgba(255,255,255,0.62);
+      background: var(--soft);
     }
 
     .result strong {
       display: block;
-      margin-top: 12px;
-      font-size: clamp(1.5rem, 5vw, 2.65rem);
-      line-height: 1.04;
+      margin-top: 8px;
+      font-size: 1.52rem;
+      line-height: 1.12;
     }
 
     .fine-print {
-      margin: 18px 0 0;
-      color: rgba(255,255,255,0.66);
+      margin-top: 16px;
+      color: var(--muted);
       font-size: 0.88rem;
     }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      align-items: end;
-      margin-bottom: 18px;
-    }
-
-    .section-head .lead {
-      max-width: 590px;
-      margin-bottom: 0;
-    }
-
-    .verified-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .option-card {
-      overflow: hidden;
-      background: #fffefb;
-    }
-
-    .option-card.featured {
-      border-color: rgba(46,111,64,0.48);
-    }
-
-    .option-top {
-      min-height: 98px;
-      padding: 16px;
-      color: var(--white);
-      background: linear-gradient(135deg, var(--graphite), var(--olive-2));
-    }
-
-    .option-body {
-      padding: 16px;
-    }
-
-    .option-title {
-      min-height: 45px;
-      margin: 8px 0 14px;
-      color: var(--white);
-      font-size: 1rem;
-      line-height: 1.22;
-    }
-
-    .price-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 13px;
-    }
-
-    .price-line strong {
-      font-size: 1.42rem;
-      line-height: 1;
-    }
-
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      color: var(--ink-2);
-      font-size: 0.92rem;
-    }
-
-    .fact span {
-      display: block;
+    .footer {
+      padding: 24px 0 38px;
       color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 850;
-      text-transform: uppercase;
+      font-size: 0.88rem;
     }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      min-height: 27px;
-      padding: 5px 9px;
-      border: 1px solid rgba(46,111,64,0.22);
-      border-radius: 999px;
-      background: #eef3ed;
-      color: var(--olive-2);
-      font-size: 0.75rem;
-      font-weight: 850;
-      white-space: nowrap;
-    }
-
-    .badge.warn {
-      border-color: rgba(156,122,61,0.28);
-      background: #f7ecd3;
-      color: #865f1d;
-    }
-
-    .badge.direct {
-      border-color: rgba(35,39,34,0.24);
-      background: #f0eee7;
-      color: #4a4d46;
-    }
-
-    .badge.price {
-      border-color: rgba(159,95,69,0.30);
-      background: #f7e7df;
-      color: #803f27;
-    }
-
-    .table-shell {
-      margin-top: 14px;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    table {
-      width: 100%;
-      min-width: 920px;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th,
-    td {
-      padding: 13px 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      color: #565248;
-      background: #f6f1e8;
-      font-size: 0.72rem;
-      font-weight: 850;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .analysis {
-      background: #f5f1e9;
-    }
-
-    .analysis-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .analysis-panel {
-      padding: clamp(18px, 4vw, 30px);
-      background: #fffdf8;
-    }
-
-    .bar-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .bar-item {
-      display: grid;
-      gap: 7px;
-    }
-
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--ink-2);
-      font-weight: 780;
-    }
-
-    .bar-track {
-      height: 12px;
-      border-radius: 999px;
-      background: #e6dfd2;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--olive), var(--brass));
-    }
-
-    .comparison-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .comparison-card {
-      min-height: 152px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper);
-    }
-
-    .comparison-card strong {
-      display: block;
-      margin-top: 8px;
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    .external-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .external-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-      padding: 13px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--white);
-    }
-
-    .external-row p {
-      margin: 3px 0 0;
+    .empty {
+      padding: 22px;
       color: var(--muted);
-      font-size: 0.9rem;
+      text-align: center;
     }
 
-    .proposal {
-      color: var(--white);
-      background:
-        linear-gradient(135deg, rgba(35,39,34,0.98), rgba(31,77,46,0.98) 55%, rgba(35,39,34,0.98)),
-        var(--graphite);
-    }
-
-    .proposal .eyebrow,
-    .proposal .lead {
-      color: rgba(255,255,255,0.72);
-    }
-
-    .proposal-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .proposal-card,
-    .note-card {
-      padding: clamp(20px, 4vw, 34px);
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.16);
-      box-shadow: none;
-      backdrop-filter: blur(10px);
-    }
-
-    .proposal-price {
-      display: block;
-      margin: 18px 0 16px;
-      color: var(--white);
-      font-size: clamp(3rem, 16vw, 8rem);
-      line-height: 0.9;
-      letter-spacing: 0;
-      font-weight: 850;
-    }
-
-    .reason-list,
-    .video-list {
-      display: grid;
-      gap: 10px;
-      margin: 22px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .reason-list li,
-    .video-list li {
-      padding: 13px 0;
-      border-top: 1px solid rgba(255,255,255,0.16);
-      color: rgba(255,255,255,0.82);
-    }
-
-    .reason-list strong,
-    .video-list strong {
-      color: var(--white);
-    }
-
-    .catalog-note {
-      margin-top: 20px;
-      padding: 18px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.84);
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .money {
-      white-space: nowrap;
-      font-weight: 850;
-    }
-
-    .mobile-only {
-      display: none;
-    }
-
-    @media (max-width: 1040px) {
+    @media (max-width: 980px) {
       .hero-grid,
-      .roi-shell,
-      .analysis-grid,
-      .proposal-grid {
-        grid-template-columns: 1fr;
+      .summary-grid,
+      .gallery-grid,
+      .external-grid,
+      .roi-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .hero-copy,
-      .hero-side {
-        min-height: auto;
-      }
-
-      .verified-grid {
+      .controls {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 760px) {
-      html {
-        scroll-snap-type: y mandatory;
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(100% - 22px, 1160px);
       }
 
-      .deck-nav {
-        inset: auto 10px 10px;
-        justify-content: center;
+      .hero {
+        padding-top: 34px;
       }
 
-      .brand-pill {
-        display: none;
-      }
-
-      .nav-pills {
-        max-width: calc(100vw - 20px);
-        overflow-x: auto;
-      }
-
-      .slide {
-        padding: 24px 0 70px;
-      }
-
-      .h-page {
-        min-height: calc(100svh - 94px);
-      }
-
-      .hero-copy {
-        padding: 21px;
-      }
-
-      .hero-side {
-        grid-template-rows: auto;
-      }
-
-      .price-statement,
-      .market-snapshot,
-      .roi-card,
-      .analysis-panel,
-      .proposal-card,
-      .note-card {
-        box-shadow: 0 14px 36px rgba(29,31,27,0.10);
-      }
-
-      .mini-metrics,
-      .roi-results,
-      .comparison-grid,
-      .verified-grid {
+      .hero-grid,
+      .summary-grid,
+      .gallery-grid,
+      .external-grid,
+      .roi-layout,
+      .controls,
+      .roi-results {
         grid-template-columns: 1fr;
       }
 
@@ -823,164 +559,117 @@
         display: block;
       }
 
-      .table-shell {
-        display: none;
-      }
-
-      .mobile-only {
-        display: block;
-      }
-
-      .external-row {
-        grid-template-columns: 1fr;
-      }
-
-      .proposal-price {
-        font-size: clamp(3.3rem, 20vw, 5.4rem);
+      table {
+        min-width: 980px;
       }
     }
   </style>
 </head>
 <body>
-  <nav class="deck-nav" aria-label="Navegación principal">
-    <div class="brand-pill">Jacarandas Portenta</div>
-    <div class="nav-pills">
-      <a href="#principal">01</a>
-      <a href="#comprobadas">02</a>
-      <a href="#analisis">03</a>
-      <a href="#propuesta">04</a>
-    </div>
-  </nav>
+  <main class="page">
+    <header class="hero" id="portada">
+      <div class="wrap">
+        <p class="eyebrow">Corte técnico · 24 junio 2026</p>
+        <h1>Jacarandas Portenta · Estudio de mercado</h1>
+        <p class="subtitle">Departamentos en venta dentro del complejo y referencias externas de zona</p>
 
-  <main>
-    <section class="slide" id="principal">
-      <div class="horizontal-stage" id="storyStage">
-        <article class="h-page" id="resumen">
-          <div class="wrap hero-grid">
-            <div class="hero-copy">
-              <div>
-                <p class="eyebrow">Estudio de mercado · corte 24 junio 2026</p>
-                <h1>Jacarandas Portenta · lectura ejecutiva</h1>
-                <p class="lead">Departamentos en venta dentro del conjunto, referencias externas de zona y criterio técnico para publicar con fuerza sin sacrificar valor percibido.</p>
-              </div>
-              <div>
-                <div class="panel-tabs">
-                  <a class="primary" href="#roiPanel">ROI técnico</a>
-                  <a href="#comprobadas">Matriz interna</a>
-                  <a href="#propuesta">Propuesta</a>
-                </div>
-              </div>
-            </div>
+        <div class="hero-grid" aria-label="Indicadores principales">
+          <article class="metric">
+            <span>Rango interno 131 m²</span>
+            <strong>$4.6 M – $5.4 M MXN</strong>
+          </article>
+          <article class="metric">
+            <span>Media técnica 131 m²</span>
+            <strong>$4,950,000 MXN</strong>
+          </article>
+          <article class="metric">
+            <span>Precio/m² medio 131 m²</span>
+            <strong>$37,643 MXN/m²</strong>
+          </article>
+          <article class="metric">
+            <span>Fecha de corte</span>
+            <strong>24 junio 2026</strong>
+          </article>
+        </div>
 
-            <aside class="hero-side">
-              <div class="price-statement">
-                <div>
-                  <span>Propuesta recomendada</span>
-                  <strong>$4.9 M</strong>
-                  <p>Publicación alineada con la media técnica del producto 131 m² y competitiva por precio/m².</p>
-                </div>
-                <div class="badge-row">
-                  <span class="badge price">131 m²</span>
-                  <span class="badge price">2 rec · 2 baños</span>
-                  <span class="badge price">Bodega</span>
-                </div>
-              </div>
+        <div class="note">
+          Precios y disponibilidad sujetos a confirmación. Los datos se toman únicamente de anuncios públicos; no se inventan campos faltantes.
+        </div>
+      </div>
+    </header>
 
-              <div class="market-snapshot">
-                <div class="mini-metrics">
-                  <div class="metric">
-                    <span>Rango interno 131 m²</span>
-                    <strong>$4.6 M – $5.4 M</strong>
-                  </div>
-                  <div class="metric">
-                    <span>Media técnica 131 m²</span>
-                    <strong>$4,950,000</strong>
-                  </div>
-                  <div class="metric">
-                    <span>Precio/m² medio</span>
-                    <strong>$37,643</strong>
-                  </div>
-                  <div class="metric">
-                    <span>Inventario interno</span>
-                    <strong>10 registros</strong>
-                  </div>
-                </div>
-              </div>
-            </aside>
+    <nav class="nav" aria-label="Secciones">
+      <div class="wrap nav-inner">
+        <a href="#resumen">Resumen</a>
+        <a href="#inventario">Inventario interno</a>
+        <a href="#galeria">Galería</a>
+        <a href="#externos">Comparables externos</a>
+        <a href="#roi">ROI</a>
+      </div>
+    </nav>
+
+    <section id="resumen">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Resumen ejecutivo</p>
+            <h2>Lectura rápida del mercado interno</h2>
           </div>
-        </article>
+        </div>
 
-        <article class="h-page" id="roiPanel">
-          <div class="wrap roi-shell">
-            <section class="roi-card">
-              <p class="eyebrow">Calculadora técnica</p>
-              <h2>Retorno estimado por precio de salida</h2>
-              <p class="lead">El valor de venta se precarga con la media técnica del tipo seleccionado. El escenario default usa el producto objetivo de 131 m².</p>
-
-              <form class="roi-inputs" id="roiForm">
-                <div class="field">
-                  <label for="tipoRoi">Tipo</label>
-                  <select id="tipoRoi">
-                    <option value="131">Depto 131 m²</option>
-                    <option value="076">Loft 76 m²</option>
-                    <option value="152">Depto 152 m²</option>
-                    <option value="manual">Manual</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="costoCompra">Costo de compra</label>
-                  <input id="costoCompra" type="number" min="1" step="50000" value="4600000">
-                </div>
-                <div class="field">
-                  <label for="aniosOcupacion">Años de ocupación</label>
-                  <input id="aniosOcupacion" type="number" min="1" step="1" value="3">
-                </div>
-                <div class="field">
-                  <label for="precioVenta">Precio de venta</label>
-                  <input id="precioVenta" type="number" min="1" step="50000" value="4950000">
-                </div>
-              </form>
-            </section>
-
-            <section class="roi-card dark">
-              <p class="eyebrow">Salida financiera</p>
-              <h2>Escenario vivo</h2>
-              <div class="roi-results">
-                <div class="result">
-                  <span class="mini-label">Utilidad bruta estimada</span>
-                  <strong id="utilidadOut">$0</strong>
-                </div>
-                <div class="result">
-                  <span class="mini-label">ROI simple</span>
-                  <strong id="roiSimpleOut">0%</strong>
-                </div>
-                <div class="result">
-                  <span class="mini-label">ROI anualizado</span>
-                  <strong id="roiAnualOut">0%</strong>
-                </div>
-                <div class="result">
-                  <span class="mini-label">Precio/m² implícito</span>
-                  <strong id="precioM2Out">S/I</strong>
-                </div>
-              </div>
-              <p class="fine-print">Ejercicio técnico. No incluye rentas, mantenimiento, impuestos, escrituración, comisiones, remodelación, inflación ni costo financiero.</p>
-            </section>
-          </div>
-        </article>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <div class="number">1</div>
+            <h3>Producto objetivo</h3>
+            <p>Depto 131 m², 2 recámaras, 2 baños, 2 estacionamientos y bodega cuando la fuente lo publica.</p>
+          </article>
+          <article class="summary-card">
+            <div class="number">2</div>
+            <h3>Benchmark interno</h3>
+            <p>Precios 131 m² entre $4.6 M y $5.4 M, con media técnica redondeada en $4.95 M.</p>
+          </article>
+          <article class="summary-card">
+            <div class="number">3</div>
+            <h3>Producto superior</h3>
+            <p>Depto 152 m² en $6.85 M como referencia de techo interno publicado por fuente directa comercial.</p>
+          </article>
+          <article class="summary-card">
+            <div class="number">4</div>
+            <h3>Lofts</h3>
+            <p>Rango visible de $3.25 M a $3.6 M+, con registros confirmados y probables sujetos a verificación.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="slide" id="comprobadas">
+    <section id="inventario">
       <div class="wrap">
-        <header class="section-head">
+        <div class="section-head">
           <div>
-            <p class="eyebrow">Matriz interna</p>
-            <h2>Opciones comprobadas dentro de Portenta</h2>
+            <p class="eyebrow">Inventario interno</p>
+            <h2>Matriz de anuncios dentro de Jacarandas Portenta</h2>
+            <p>No se ocultan registros dudosos: los anuncios probables, relacionados o con vigencia por confirmar aparecen con badge de verificación.</p>
           </div>
-          <p class="lead">Se muestran fichas confirmadas o de fuente directa comercial. Los probables quedan fuera de la matriz principal para no contaminar el precio de publicación.</p>
-        </header>
+        </div>
 
-        <div class="verified-grid" id="verifiedCards"></div>
+        <div class="controls" aria-label="Filtros de inventario">
+          <div class="field">
+            <label for="typeFilter">Tipo</label>
+            <select id="typeFilter"></select>
+          </div>
+          <div class="field">
+            <label for="statusFilter">Estatus</label>
+            <select id="statusFilter"></select>
+          </div>
+          <div class="field">
+            <label for="groupFilter">Grupo duplicado</label>
+            <select id="groupFilter"></select>
+          </div>
+          <div class="field">
+            <label for="searchFilter">Buscar</label>
+            <input id="searchFilter" type="search" placeholder="ID, fuente o anuncio">
+          </div>
+        </div>
 
         <div class="table-shell">
           <table>
@@ -995,217 +684,719 @@
                 <th>Baños</th>
                 <th>Est.</th>
                 <th>Bodega</th>
+                <th>Vista</th>
                 <th>Fuente</th>
-                <th>Estatus</th>
+                <th>Estatus del dato</th>
+                <th>Link</th>
               </tr>
             </thead>
-            <tbody id="verifiedRows"></tbody>
+            <tbody id="inventoryRows"></tbody>
+          </table>
+          <div class="empty" id="inventoryEmpty" hidden>Sin registros para los filtros seleccionados.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Galería por anuncio</p>
+            <h2>Fichas visuales de inventario</h2>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="external-band" id="externos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Benchmark de zona</p>
+            <h2>Referencias externas de zona — no pertenecen a Jacarandas Portenta</h2>
+            <p>Estos comparables ayudan a leer rango de mercado, pero no se mezclan con el inventario interno.</p>
+          </div>
+        </div>
+
+        <div class="table-shell" style="margin-bottom: 16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>m²</th>
+                <th>$/m²</th>
+                <th>Fuente</th>
+                <th>Estatus</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="externalRows"></tbody>
           </table>
         </div>
+
+        <div class="external-grid" id="externalCards"></div>
       </div>
     </section>
 
-    <section class="slide analysis" id="analisis">
+    <section id="roi">
       <div class="wrap">
-        <header class="section-head">
+        <div class="section-head">
           <div>
-            <p class="eyebrow">Dentro vs fuera del conjunto</p>
-            <h2>Análisis comparativo</h2>
+            <p class="eyebrow">Calculadora técnica</p>
+            <h2>ROI estimado por precio de salida</h2>
           </div>
-          <p class="lead">El precio recomendado queda apenas por debajo de la media técnica interna y con un $/m² competitivo frente a las referencias externas de zona.</p>
-        </header>
+        </div>
 
-        <div class="analysis-grid">
-          <section class="analysis-panel">
-            <h3>Precio/m² como lectura de posicionamiento</h3>
-            <div class="bar-list" id="barList"></div>
-
-            <div class="comparison-grid">
-              <div class="comparison-card">
-                <span class="mini-label">Propuesta 131 m²</span>
-                <strong>$37,405/m²</strong>
-                <p class="muted">Calculado con publicación en $4.9 M.</p>
-              </div>
-              <div class="comparison-card">
-                <span class="mini-label">Externos zona</span>
-                <strong>$39,278/m²</strong>
-                <p class="muted">Promedio simple de tres referencias externas.</p>
-              </div>
+        <div class="roi-layout">
+          <form class="roi-panel roi-inputs" id="roiForm">
+            <div class="field">
+              <label for="tipoRoi">Tipo</label>
+              <select id="tipoRoi">
+                <option value="131">Depto 131 m²</option>
+                <option value="076">Loft 76 m²</option>
+                <option value="152">Depto 152 m²</option>
+                <option value="manual">Manual</option>
+              </select>
             </div>
-          </section>
+            <div class="field">
+              <label for="costoCompra">Costo de compra</label>
+              <input id="costoCompra" type="number" min="1" step="50000" value="4600000">
+            </div>
+            <div class="field">
+              <label for="aniosOcupacion">Años de ocupación</label>
+              <input id="aniosOcupacion" type="number" min="1" step="1" value="3">
+            </div>
+            <div class="field">
+              <label for="precioVenta">Precio de venta</label>
+              <input id="precioVenta" type="number" min="1" step="50000" value="4950000">
+            </div>
+          </form>
 
-          <aside class="analysis-panel">
-            <h3>Referencias externas separadas</h3>
-            <p class="muted">No pertenecen a Jacarandas Portenta; sirven solo para presión de mercado.</p>
-            <div class="external-list" id="externalList"></div>
-          </aside>
+          <div class="roi-panel">
+            <div class="roi-results">
+              <article class="result">
+                <span class="meta-label">Utilidad bruta estimada</span>
+                <strong id="utilidadOut">$0</strong>
+              </article>
+              <article class="result">
+                <span class="meta-label">ROI simple</span>
+                <strong id="roiSimpleOut">0%</strong>
+              </article>
+              <article class="result">
+                <span class="meta-label">ROI anualizado</span>
+                <strong id="roiAnualOut">0%</strong>
+              </article>
+              <article class="result">
+                <span class="meta-label">Precio/m² implícito</span>
+                <strong id="precioM2Out">S/I</strong>
+              </article>
+            </div>
+            <p class="fine-print">Ejercicio técnico. No incluye rentas, mantenimiento, impuestos, escrituración, comisiones, remodelación, inflación ni costo financiero.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="slide proposal" id="propuesta">
-      <div class="wrap proposal-grid">
-        <section class="proposal-card">
-          <p class="eyebrow">Propuesta de publicación</p>
-          <h2>Publicar en</h2>
-          <strong class="proposal-price">$4,900,000</strong>
-          <p class="lead">Precio defendible por datos, legible para comprador y suficientemente competitivo para entrar en conversación sin diluir la percepción premium.</p>
-
-          <ul class="reason-list">
-            <li><strong>Justo debajo de la media técnica:</strong> queda cercano a $4.95 M, pero psicológicamente más amable que cruzar el umbral de $5 M.</li>
-            <li><strong>Alineado con inventario directo:</strong> coincide con una referencia comercial de 131 m² publicada en $4.9 M.</li>
-            <li><strong>Competitivo por $/m²:</strong> $37,405/m² frente a $37,643/m² medio interno y $39,278/m² externo promedio.</li>
-            <li><strong>Mejor defensa comercial:</strong> permite sostener valor si el anuncio se acompaña con presentación visual superior.</li>
-          </ul>
-        </section>
-
-        <aside class="note-card">
-          <p class="eyebrow">Nota estratégica</p>
-          <h2>Contenido que sube la percepción</h2>
-          <p class="lead">La publicación debe vender más que metros: debe vender calma, gusto, luz, orden y vida posible dentro del departamento.</p>
-
-          <ul class="video-list">
-            <li><strong>Video 1 · Recorrido editorial:</strong> entrada, amplitud, luz natural, circulación y cierre con terraza/vista si aplica.</li>
-            <li><strong>Video 2 · Amenidades y entorno:</strong> narrativa de conjunto, seguridad, áreas comunes y estilo de vida.</li>
-            <li><strong>Video 3 · Interiores tipo catálogo:</strong> composición, textiles, arte, detalles y rincones amueblados.</li>
-            <li><strong>Video 4 · Versión corta:</strong> precio, 131 m², distribución y llamada directa a visita.</li>
-          </ul>
-
-          <div class="catalog-note">
-            Amueblado profesional tipo catálogo de interiores, aprovechando el excelente y acertado gusto de los clientes, Karen y Manuel. Esa curaduría puede convertirse en ventaja visual real para justificar el precio y diferenciar el anuncio.
-          </div>
-        </aside>
+    <footer class="footer">
+      <div class="wrap">
+        Base integrada desde anuncios públicos y matriz de trabajo v0.1. Disponibilidad y condiciones sujetas a confirmación con anunciante o desarrollador.
       </div>
-    </section>
+    </footer>
   </main>
 
   <script>
+    /* Datos */
     const marketData = {
       summary: {
+        version: "v0.1",
         fecha_corte: "2026-06-24",
-        propuesta_publicacion_mxn: 4900000,
-        media_tecnica_131_mxn: 4950000,
-        precio_m2_medio_131_mxn: 37643
+        proyecto: "Jacarandas Portenta - Búsqueda de departamentos",
+        calculadora_roi: {
+          tipo_default: "Depto 131 m²",
+          precio_venta_autofill_redondeado_mxn: 4950000,
+          precio_venta_rango_mxn: [4600000, 5200000],
+          precio_m2_media_131_mxn: 37643
+        }
       },
-      inventory: [
-        { id: "JP-131-A", type: "Depto 131 m²", title: "Lujosos Departamentos de 131 m² a Estrenar Desde $4,600,000 MXN", source: "iCasas / Inmuebles24 / Vivanuncios", url: "https://www.icasas.mx/propiedad/5bdc-aabc-19dd782-ff59c71803fc-773b", priceText: "$4,600,000 MXN", price: 4600000, m2: 131, priceM2: 35115, beds: 2, baths: 2, halfBaths: null, parking: null, storage: "Incluida, según descripción", view: "S/I", status: "Confirmado por anuncio abierto", group: "G-131-4600", kind: "confirmed" },
-        { id: "JP-131-B", type: "Depto 131 m²", title: "Departamento en Venta en Fraccionamiento Jacarandas", source: "Inmuebles24 / Vivanuncios", url: "https://www.inmuebles24.com/propiedades/clasificado/veclapin-departamento-en-venta-en-fraccionamiento-jacarandas-144004378.html?n_pg=1&n_pos=9&n_src=Listado", priceText: "Desde $4,650,000 hasta $5,400,000 MXN", price: 5025000, min: 4650000, max: 5400000, m2: 131, priceM2: 38359, beds: 2, baths: 2, halfBaths: null, parking: 2, storage: "S/I", view: "Vista a alberca y jardines, según anuncio previo", status: "Confirmado por búsqueda previa; verificar vigencia", group: "G-131-4650-5400", kind: "confirmed_warn" },
-        { id: "JP-131-C", type: "Depto 131 m²", title: "ViveJacarandas - Depto 2R | 2B | 2E · 131 m² + Bodega", source: "ViveJacarandas / Home’n’bird Bienes Raíces", url: "https://vivejacarandas.mx/", priceText: "$4,900,000 MXN", price: 4900000, m2: 131, priceM2: 37405, beds: 2, baths: 2, halfBaths: null, parking: 2, storage: "Incluida, según card", view: "S/I", status: "Fuente directa comercial; no ficha individual", group: "G-131-4900", kind: "direct" },
-        { id: "JP-131-D", type: "Depto 131 m²", title: "ViveJacarandas - Depto 2R | 2B | 2E · 131 m² + Bodega", source: "ViveJacarandas / Home’n’bird Bienes Raíces", url: "https://vivejacarandas.mx/", priceText: "$5,200,000 MXN", price: 5200000, m2: 131, priceM2: 39695, beds: 2, baths: 2, halfBaths: null, parking: 2, storage: "Incluida, según card", view: "S/I", status: "Fuente directa comercial; no ficha individual", group: "G-131-5200", kind: "direct" },
-        { id: "JP-152-A", type: "Depto 152 m²", title: "ViveJacarandas - Depto 3R | 2B | 3E · 152 m² + Bodega", source: "ViveJacarandas / Home’n’bird Bienes Raíces", url: "https://vivejacarandas.mx/", priceText: "$6,850,000 MXN", price: 6850000, m2: 152, priceM2: 45066, beds: 3, baths: 2, halfBaths: null, parking: 3, storage: "Incluida, según card", view: "S/I", status: "Fuente directa comercial; no ficha individual", group: "G-152-6850", kind: "direct" },
-        { id: "JP-076-A", type: "Loft 76 m²", title: "Lujosos Lofts de 76 m² a Estrenar en $3,250,000 con más de 20 amenidades", source: "iCasas / Vivanuncios / Inmuebles24", url: "https://www.icasas.mx/propiedad/baf4-85d8-19dd7f4-7afb41abb68b-76d0", priceText: "$3,250,000 MXN", price: 3250000, m2: 76, priceM2: 42763, beds: 1, baths: 1, halfBaths: 1, parking: null, storage: "Bodega privada aprox. 2.80 m²", view: "S/I", status: "Confirmado por anuncio abierto", group: "G-LOFT-3250", kind: "confirmed" },
-        { id: "JP-072-A", type: "Loft 72 m²", title: "Venta de departamento, Colonia Jacarandas, C.P. 62420", source: "Propiedades.com", url: "https://propiedades.com/inmuebles/departamento-en-venta-jacarandas-morelos-28334182", priceText: "$3,550,000 MXN", price: 3550000, m2: 72, priceM2: 49306, beds: null, baths: 1, halfBaths: null, parking: 1, storage: "S/I", view: "S/I", status: "Confirmado por anuncio abierto", group: "G-LOFT-3550", kind: "confirmed" },
-        { id: "JP-072-B", type: "Loft 72 m²", title: "Av Cuauhtémoc, Col. Jacarandas, C.P. 62420", source: "Propiedades.com / listado relacionado", url: "https://propiedades.com/inmuebles/departamento-en-venta-jacarandas-morelos-28334182", priceText: "$3,600,000 MXN", price: 3600000, m2: 72, priceM2: 50000, beds: 1, baths: 1, halfBaths: 1, parking: null, storage: "S/I", view: "S/I", status: "Relacionado en página; verificar ficha individual", group: "G-LOFT-3600", kind: "probable" },
-        { id: "JP-076-B", type: "Loft 76 m²", title: "Lomas del Mirador, Cuernavaca, ID 27261404", source: "Propiedades.com / listado relacionado", url: "https://propiedades.com/inmuebles/departamento-en-venta-lomas-del-mirador-morelos-27261404", priceText: "$3,250,000 MXN", price: 3250000, m2: 76, priceM2: 42763, beds: 1, baths: 1, halfBaths: null, parking: null, storage: "S/I", view: "S/I", status: "Probable por coincidencia de zona/tipología/precio; verificar", group: "G-LOFT-3250", kind: "probable" },
-        { id: "JP-076-C", type: "Loft 76 m²", title: "Lomas del Mirador, Cuernavaca, ID 31377705", source: "Propiedades.com / listado relacionado", url: "https://propiedades.com/inmuebles/departamento-en-venta-lomas-del-mirador-morelos-31377705", priceText: "$3,570,000 MXN", price: 3570000, m2: 76, priceM2: 46974, beds: null, baths: null, halfBaths: null, parking: null, storage: "S/I", view: "S/I", status: "Probable por coincidencia de zona/tipología; verificar", group: "G-LOFT-3570", kind: "probable" }
+      inventory_jacarandas_portenta: [
+        {
+          id: "JP-131-A",
+          categoria_analisis: "Jacarandas Portenta / confirmado",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto 131 m²",
+          nombre_anuncio: "Lujosos Departamentos de 131 m² a Estrenar Desde $4,600,000 MXN",
+          fuente: "iCasas / Inmuebles24 / Vivanuncios",
+          url_anuncio: "https://www.icasas.mx/propiedad/5bdc-aabc-19dd782-ff59c71803fc-773b",
+          precio_texto: "$4,600,000 MXN",
+          precio_mxn: 4600000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 131,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 35115,
+          recamaras: 2,
+          banos_completos: 2,
+          medios_banos: null,
+          estacionamientos: null,
+          bodega: "Incluida, según descripción",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "A estrenar / desarrollo nuevo",
+          esquema_pago: "30% enganche / 70% contra entrega",
+          anunciante: "Corporativo Inmobiliario Morelos / Delia Alarcón Román / Katy Román",
+          clave_anuncio: "KR-D/846-3%",
+          estatus_dato: "Confirmado por anuncio abierto",
+          grupo_duplicado: "G-131-4600",
+          notas: "La ficha de Inmuebles24/Vivanuncios del mismo anuncio llega a mostrar 76 m² lote y 2 estacionamientos; el texto descriptivo e iCasas indican 131 m² de superficie. Confirmar superficie vendible/escriturable y cajones."
+        },
+        {
+          id: "JP-131-B",
+          categoria_analisis: "Jacarandas Portenta / confirmado",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto 131 m²",
+          nombre_anuncio: "Departamento en Venta en Fraccionamiento Jacarandas",
+          fuente: "Inmuebles24 / Vivanuncios",
+          url_anuncio: "https://www.inmuebles24.com/propiedades/clasificado/veclapin-departamento-en-venta-en-fraccionamiento-jacarandas-144004378.html?n_pg=1&n_pos=9&n_src=Listado",
+          precio_texto: "Desde $4,650,000 hasta $5,400,000 MXN",
+          precio_mxn: null,
+          precio_min_mxn: 4650000,
+          precio_max_mxn: 5400000,
+          precio_referencia_mxn: 5025000,
+          superficie_construida_m2: 131,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 38359,
+          recamaras: 2,
+          banos_completos: 2,
+          medios_banos: null,
+          estacionamientos: 2,
+          bodega: "S/I",
+          vista: "Vista a alberca y jardines, según anuncio previo",
+          piso: "S/I",
+          condicion: "A estrenar / desarrollo nuevo",
+          esquema_pago: "S/I",
+          anunciante: "S/I",
+          clave_anuncio: "S/I",
+          estatus_dato: "Confirmado por búsqueda previa; verificar vigencia",
+          grupo_duplicado: "G-131-4650-5400",
+          notas: "Usar precio_referencia_mxn como punto medio técnico del rango solo para la calculadora; no tratar como precio publicado de una unidad específica."
+        },
+        {
+          id: "JP-131-C",
+          categoria_analisis: "Jacarandas Portenta / fuente directa comercial",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto 131 m²",
+          nombre_anuncio: "ViveJacarandas - Depto 2R | 2B | 2E · 131 m² + Bodega",
+          fuente: "ViveJacarandas / Home’n’bird Bienes Raíces",
+          url_anuncio: "https://vivejacarandas.mx/",
+          precio_texto: "$4,900,000 MXN",
+          precio_mxn: 4900000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 131,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 37405,
+          recamaras: 2,
+          banos_completos: 2,
+          medios_banos: null,
+          estacionamientos: 2,
+          bodega: "Incluida, según card",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "S/I",
+          esquema_pago: "S/I",
+          anunciante: "Home’n’bird Bienes Raíces",
+          clave_anuncio: "S/I",
+          estatus_dato: "Fuente directa comercial; no ficha individual",
+          grupo_duplicado: "G-131-4900",
+          notas: "No es ficha individual; es inventario en landing comercial."
+        },
+        {
+          id: "JP-131-D",
+          categoria_analisis: "Jacarandas Portenta / fuente directa comercial",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto 131 m²",
+          nombre_anuncio: "ViveJacarandas - Depto 2R | 2B | 2E · 131 m² + Bodega",
+          fuente: "ViveJacarandas / Home’n’bird Bienes Raíces",
+          url_anuncio: "https://vivejacarandas.mx/",
+          precio_texto: "$5,200,000 MXN",
+          precio_mxn: 5200000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 131,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 39695,
+          recamaras: 2,
+          banos_completos: 2,
+          medios_banos: null,
+          estacionamientos: 2,
+          bodega: "Incluida, según card",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "S/I",
+          esquema_pago: "S/I",
+          anunciante: "Home’n’bird Bienes Raíces",
+          clave_anuncio: "S/I",
+          estatus_dato: "Fuente directa comercial; no ficha individual",
+          grupo_duplicado: "G-131-5200",
+          notas: "No es ficha individual; es inventario en landing comercial."
+        },
+        {
+          id: "JP-152-A",
+          categoria_analisis: "Jacarandas Portenta / fuente directa comercial",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto 152 m²",
+          nombre_anuncio: "ViveJacarandas - Depto 3R | 2B | 3E · 152 m² + Bodega",
+          fuente: "ViveJacarandas / Home’n’bird Bienes Raíces",
+          url_anuncio: "https://vivejacarandas.mx/",
+          precio_texto: "$6,850,000 MXN",
+          precio_mxn: 6850000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 152,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 45066,
+          recamaras: 3,
+          banos_completos: 2,
+          medios_banos: null,
+          estacionamientos: 3,
+          bodega: "Incluida, según card",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "S/I",
+          esquema_pago: "S/I",
+          anunciante: "Home’n’bird Bienes Raíces",
+          clave_anuncio: "S/I",
+          estatus_dato: "Fuente directa comercial; no ficha individual",
+          grupo_duplicado: "G-152-6850",
+          notas: "Unidad mayor; útil para techo de precio interno, no comparable directo del depto 131 m²."
+        },
+        {
+          id: "JP-076-A",
+          categoria_analisis: "Jacarandas Portenta / confirmado",
+          tipo_producto: "Loft",
+          tipo_normalizado: "Loft 76 m²",
+          nombre_anuncio: "Lujosos Lofts de 76 m² a Estrenar en $3,250,000 con más de 20 amenidades",
+          fuente: "iCasas / Vivanuncios / Inmuebles24",
+          url_anuncio: "https://www.icasas.mx/propiedad/baf4-85d8-19dd7f4-7afb41abb68b-76d0",
+          precio_texto: "$3,250,000 MXN",
+          precio_mxn: 3250000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 76,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 42763,
+          recamaras: 1,
+          banos_completos: 1,
+          medios_banos: 1,
+          estacionamientos: null,
+          bodega: "Bodega privada aprox. 2.80 m²",
+          vista: "S/I",
+          piso: "Planta alta para recámara, según descripción",
+          condicion: "A estrenar / desarrollo nuevo",
+          esquema_pago: "30% enganche / 70% contra entrega",
+          anunciante: "Corporativo Inmobiliario Morelos / Delia Alarcón Román / Katy Román",
+          clave_anuncio: "KR-D/846-3%",
+          estatus_dato: "Confirmado por anuncio abierto",
+          grupo_duplicado: "G-LOFT-3250",
+          notas: "En Vivanuncios se describe 1 baño completo + 1 medio baño; Portenta oficial indica 76 m² y 2 estacionamientos techados para lofts."
+        },
+        {
+          id: "JP-072-A",
+          categoria_analisis: "Jacarandas Portenta / confirmado",
+          tipo_producto: "Loft",
+          tipo_normalizado: "Loft 72 m²",
+          nombre_anuncio: "Venta de departamento, Colonia Jacarandas, C.P. 62420",
+          fuente: "Propiedades.com",
+          url_anuncio: "https://propiedades.com/inmuebles/departamento-en-venta-jacarandas-morelos-28334182",
+          precio_texto: "$3,550,000 MXN",
+          precio_mxn: 3550000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 72,
+          superficie_lote_m2: 48,
+          precio_m2_mxn: 49306,
+          recamaras: null,
+          banos_completos: 1,
+          medios_banos: null,
+          estacionamientos: 1,
+          bodega: "S/I",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "Nuevo",
+          esquema_pago: "S/I",
+          anunciante: "S/I",
+          clave_anuncio: "ID 28334182",
+          estatus_dato: "Confirmado por anuncio abierto",
+          grupo_duplicado: "G-LOFT-3550",
+          notas: "El anuncio de Propiedades.com dice que el desarrollo Jacarandas fue edificado por Portenta. En búsqueda previa se detectó discrepancia con descripción de $3,055,000; confirmar precio final."
+        },
+        {
+          id: "JP-072-B",
+          categoria_analisis: "Jacarandas Portenta / probable",
+          tipo_producto: "Loft / departamento",
+          tipo_normalizado: "Loft 72 m²",
+          nombre_anuncio: "Av Cuauhtémoc, Col. Jacarandas, C.P. 62420",
+          fuente: "Propiedades.com / listado relacionado",
+          url_anuncio: "https://propiedades.com/inmuebles/departamento-en-venta-jacarandas-morelos-28334182",
+          precio_texto: "$3,600,000 MXN",
+          precio_mxn: 3600000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 72,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 50000,
+          recamaras: 1,
+          banos_completos: 1,
+          medios_banos: 1,
+          estacionamientos: null,
+          bodega: "S/I",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "S/I",
+          esquema_pago: "S/I",
+          anunciante: "S/I",
+          clave_anuncio: "ID 31186809",
+          estatus_dato: "Relacionado en página; verificar ficha individual",
+          grupo_duplicado: "G-LOFT-3600",
+          notas: "Aparece como inmueble cercano dentro de la ficha de Propiedades.com; por dirección Av Cuauhtémoc/Jacarandas podría corresponder al desarrollo, pero requiere confirmación."
+        },
+        {
+          id: "JP-076-B",
+          categoria_analisis: "Jacarandas Portenta / probable",
+          tipo_producto: "Loft",
+          tipo_normalizado: "Loft 76 m²",
+          nombre_anuncio: "Lomas del Mirador, Cuernavaca, ID 27261404",
+          fuente: "Propiedades.com / listado relacionado",
+          url_anuncio: "https://propiedades.com/inmuebles/departamento-en-venta-lomas-del-mirador-morelos-27261404",
+          precio_texto: "$3,250,000 MXN",
+          precio_mxn: 3250000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 76,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 42763,
+          recamaras: 1,
+          banos_completos: 1,
+          medios_banos: null,
+          estacionamientos: null,
+          bodega: "S/I",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "S/I",
+          esquema_pago: "S/I",
+          anunciante: "S/I",
+          clave_anuncio: "ID 27261404",
+          estatus_dato: "Probable por coincidencia de zona/tipología/precio; verificar",
+          grupo_duplicado: "G-LOFT-3250",
+          notas: "Podría ser el mismo producto que el loft de 76 m² desde $3.25 M. No duplicar en promedio principal."
+        },
+        {
+          id: "JP-076-C",
+          categoria_analisis: "Jacarandas Portenta / probable",
+          tipo_producto: "Loft",
+          tipo_normalizado: "Loft 76 m²",
+          nombre_anuncio: "Lomas del Mirador, Cuernavaca, ID 31377705",
+          fuente: "Propiedades.com / listado relacionado",
+          url_anuncio: "https://propiedades.com/inmuebles/departamento-en-venta-lomas-del-mirador-morelos-31377705",
+          precio_texto: "$3,570,000 MXN",
+          precio_mxn: 3570000,
+          precio_min_mxn: null,
+          precio_max_mxn: null,
+          precio_referencia_mxn: null,
+          superficie_construida_m2: 76,
+          superficie_lote_m2: null,
+          precio_m2_mxn: 46974,
+          recamaras: null,
+          banos_completos: null,
+          medios_banos: null,
+          estacionamientos: null,
+          bodega: "S/I",
+          vista: "S/I",
+          piso: "S/I",
+          condicion: "S/I",
+          esquema_pago: "S/I",
+          anunciante: "S/I",
+          clave_anuncio: "ID 31377705",
+          estatus_dato: "Probable por coincidencia de zona/tipología; verificar",
+          grupo_duplicado: "G-LOFT-3570",
+          notas: "Relacionado desde Propiedades.com; no confirmado como Portenta en líneas abiertas."
+        }
       ],
-      external: [
-        { id: "EXT-JAC-100-3550", type: "Depto zona Jacarandas 100 m²", title: "Departamento de 100 m² con 2 Recámaras en Venta, Jacarandas", source: "Vivanuncios / Inmuebles24 listado", url: "https://www.vivanuncios.com.mx/s-departamentos-en-venta/jacarandas_cuernavaca_morelos/v1c1294p1", priceText: "$3,550,000 MXN", price: 3550000, m2: 100, priceM2: 35500, beds: 2, baths: null, parking: null, status: "Referencia externa; no Jacarandas Portenta" },
-        { id: "EXT-COPA-90-4260", type: "Depto Copa de Oro 90 m²", title: "Departamento en Copa de Oro en Venta con Seguridad 24 hrs", source: "Vivanuncios / Inmuebles24 listado", url: "https://www.vivanuncios.com.mx/s-departamentos-en-venta/jacarandas_cuernavaca_morelos/v1c1294p1", priceText: "$4,260,000 MXN", price: 4260000, m2: 90, priceM2: 47333, beds: 2, baths: 2, parking: 2, status: "Referencia externa; no Jacarandas Portenta" },
-        { id: "EXT-JAC-120-4200", type: "Depto nuevo zona Jacarandas 120 m²", title: "Departamento Nuevo y Moderno en Jacarandas", source: "Inmuebles24 listado", url: "https://www.inmuebles24.com/departamentos-en-venta-en-jacarandas-ciudad-de-cuernavaca.html", priceText: "$4,200,000 MXN", price: 4200000, m2: 120, priceM2: 35000, beds: 2, baths: 2, parking: 2, status: "Referencia externa; no Jacarandas Portenta" }
+      external_comparables: [
+        {
+          id: "EXT-JAC-100-3550",
+          categoria_analisis: "Comparable externo / zona Jacarandas",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto zona Jacarandas 100 m²",
+          nombre_anuncio: "Departamento de 100 m² con 2 Recámaras en Venta, Jacarandas",
+          fuente: "Vivanuncios / Inmuebles24 listado",
+          url_anuncio: "https://www.vivanuncios.com.mx/s-departamentos-en-venta/jacarandas_cuernavaca_morelos/v1c1294p1",
+          precio_texto: "$3,550,000 MXN",
+          precio_mxn: 3550000,
+          superficie_construida_m2: 100,
+          precio_m2_mxn: 35500,
+          recamaras: 2,
+          banos_completos: null,
+          estacionamientos: null,
+          estatus_dato: "Referencia externa; no Jacarandas Portenta",
+          notas: "No usar como inventario interno; solo benchmark de zona."
+        },
+        {
+          id: "EXT-COPA-90-4260",
+          categoria_analisis: "Comparable externo / zona Jacarandas",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto Copa de Oro 90 m²",
+          nombre_anuncio: "Departamento en Copa de Oro en Venta con Seguridad 24 hrs",
+          fuente: "Vivanuncios / Inmuebles24 listado",
+          url_anuncio: "https://www.vivanuncios.com.mx/s-departamentos-en-venta/jacarandas_cuernavaca_morelos/v1c1294p1",
+          precio_texto: "$4,260,000 MXN",
+          precio_mxn: 4260000,
+          superficie_construida_m2: 90,
+          precio_m2_mxn: 47333,
+          recamaras: 2,
+          banos_completos: 2,
+          estacionamientos: 2,
+          estatus_dato: "Referencia externa; no Jacarandas Portenta",
+          notas: "Separa como competencia de zona, no desarrollo."
+        },
+        {
+          id: "EXT-JAC-120-4200",
+          categoria_analisis: "Comparable externo / zona Jacarandas",
+          tipo_producto: "Departamento",
+          tipo_normalizado: "Depto nuevo zona Jacarandas 120 m²",
+          nombre_anuncio: "Departamento Nuevo y Moderno en Jacarandas",
+          fuente: "Inmuebles24 listado",
+          url_anuncio: "https://www.inmuebles24.com/departamentos-en-venta-en-jacarandas-ciudad-de-cuernavaca.html",
+          precio_texto: "$4,200,000 MXN",
+          precio_mxn: 4200000,
+          superficie_construida_m2: 120,
+          precio_m2_mxn: 35000,
+          recamaras: 2,
+          banos_completos: 2,
+          estacionamientos: 2,
+          estatus_dato: "Referencia externa; no Jacarandas Portenta",
+          notas: "No menciona Portenta; útil para ver presión de precio por m² fuera del complejo."
+        }
       ]
     };
 
-    const money = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
+    /* Utilidades */
+    const inventory = marketData.inventory_jacarandas_portenta;
+    const externals = marketData.external_comparables;
+    const money = new Intl.NumberFormat("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      maximumFractionDigits: 0
+    });
     const number = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 });
-    const percent = new Intl.NumberFormat("es-MX", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const percent = new Intl.NumberFormat("es-MX", {
+      style: "percent",
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    });
+
+    const duplicateCounts = inventory.reduce((acc, item) => {
+      if (item.grupo_duplicado) acc[item.grupo_duplicado] = (acc[item.grupo_duplicado] || 0) + 1;
+      return acc;
+    }, {});
 
     function valueOrSI(value) {
       return value === null || value === undefined || value === "" ? "S/I" : value;
     }
 
-    function priceM2(value) {
+    function fmtMoneyValue(value) {
+      return value ? money.format(value) : "S/I";
+    }
+
+    function fmtM2(value) {
+      return value ? `${number.format(value)} m²` : "S/I";
+    }
+
+    function fmtPriceM2(value) {
       return value ? `${money.format(value)}/m²` : "S/I";
     }
 
     function baths(item) {
-      if (!item.baths && !item.halfBaths) return "S/I";
-      return item.halfBaths ? `${item.baths || 0} + ${item.halfBaths} medio` : item.baths;
+      const completos = item.banos_completos || 0;
+      const medios = item.medios_banos || 0;
+      if (!completos && !medios) return "S/I";
+      if (medios) return `${completos} + ${medios} medio`;
+      return completos;
     }
 
-    function badge(item) {
-      if (item.kind === "direct") return '<span class="badge direct">Fuente directa</span>';
-      if (item.kind === "confirmed_warn") return '<span class="badge warn">Confirmado · verificar vigencia</span>';
-      if (item.kind === "probable") return '<span class="badge warn">Probable · verificar</span>';
-      return '<span class="badge">Confirmado</span>';
+    function badgeInfo(item) {
+      const status = item.estatus_dato.toLowerCase();
+      const duplicated = duplicateCounts[item.grupo_duplicado] > 1 && status.includes("probable");
+      if (status.includes("fuente directa")) return { label: "Fuente directa", cls: "direct" };
+      if (duplicated) return { label: "Duplicado probable", cls: "dup" };
+      if (status.includes("probable") || status.includes("verificar") || status.includes("búsqueda previa")) {
+        return { label: "Probable", cls: "warn" };
+      }
+      return { label: "Confirmado", cls: "" };
     }
 
-    function renderVerified() {
-      const verified = marketData.inventory.filter((item) => item.kind !== "probable");
-      document.querySelector("#verifiedCards").innerHTML = verified.map((item) => `
-        <article class="option-card ${item.price === 4900000 && item.m2 === 131 ? "featured" : ""}">
-          <div class="option-top">
-            <span class="label">${item.id} · ${item.type}</span>
-            <h3 class="option-title">${item.title}</h3>
-          </div>
-          <div class="option-body">
-            <div class="price-line">
-              <strong>${item.priceText}</strong>
-              <span class="muted">${number.format(item.m2)} m²</span>
-            </div>
-            <div class="facts">
-              <div class="fact"><span>$/m²</span>${priceM2(item.priceM2)}</div>
-              <div class="fact"><span>Rec.</span>${valueOrSI(item.beds)}</div>
-              <div class="fact"><span>Baños</span>${baths(item)}</div>
-              <div class="fact"><span>Est.</span>${valueOrSI(item.parking)}</div>
-              <div class="fact"><span>Bodega</span>${item.storage}</div>
-              <div class="fact"><span>Fuente</span>${item.source}</div>
-            </div>
-            <div class="badge-row">${badge(item)}${item.price === 4900000 && item.m2 === 131 ? '<span class="badge price">Punto recomendado</span>' : ""}</div>
-          </div>
-        </article>
-      `).join("");
+    function needsVerify(item) {
+      const status = item.estatus_dato.toLowerCase();
+      return status.includes("verificar") || status.includes("probable") || status.includes("búsqueda previa");
+    }
 
-      document.querySelector("#verifiedRows").innerHTML = verified.map((item) => `
+    function optionList(select, values, labelAll) {
+      select.innerHTML = "";
+      select.append(new Option(labelAll, "all"));
+      values.forEach((value) => select.append(new Option(value, value)));
+    }
+
+    function escapeHtml(value) {
+      return String(valueOrSI(value))
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    /* Inventario */
+    const typeFilter = document.querySelector("#typeFilter");
+    const statusFilter = document.querySelector("#statusFilter");
+    const groupFilter = document.querySelector("#groupFilter");
+    const searchFilter = document.querySelector("#searchFilter");
+    const inventoryRows = document.querySelector("#inventoryRows");
+    const inventoryEmpty = document.querySelector("#inventoryEmpty");
+    const galleryGrid = document.querySelector("#galleryGrid");
+
+    optionList(typeFilter, [...new Set(inventory.map((item) => item.tipo_normalizado))], "Todos");
+    optionList(statusFilter, ["Confirmado", "Probable", "Fuente directa", "Duplicado probable"], "Todos");
+    optionList(groupFilter, [...new Set(inventory.map((item) => item.grupo_duplicado).filter(Boolean))], "Todos");
+
+    function filteredInventory() {
+      const type = typeFilter.value;
+      const status = statusFilter.value;
+      const group = groupFilter.value;
+      const search = searchFilter.value.trim().toLowerCase();
+      return inventory.filter((item) => {
+        const badge = badgeInfo(item).label;
+        const haystack = `${item.id} ${item.nombre_anuncio} ${item.fuente} ${item.estatus_dato}`.toLowerCase();
+        return (type === "all" || item.tipo_normalizado === type)
+          && (status === "all" || badge === status)
+          && (group === "all" || item.grupo_duplicado === group)
+          && (!search || haystack.includes(search));
+      });
+    }
+
+    function renderInventory() {
+      const rows = filteredInventory();
+      inventoryRows.innerHTML = rows.map((item) => {
+        const badge = badgeInfo(item);
+        const verify = needsVerify(item) ? '<span class="badge warn">verificar</span>' : "";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.id)}</strong></td>
+            <td>${escapeHtml(item.tipo_normalizado)}</td>
+            <td class="money">${escapeHtml(item.precio_texto)}</td>
+            <td>${fmtM2(item.superficie_construida_m2)}</td>
+            <td>${fmtPriceM2(item.precio_m2_mxn)}</td>
+            <td>${valueOrSI(item.recamaras)}</td>
+            <td>${baths(item)}</td>
+            <td>${valueOrSI(item.estacionamientos)}</td>
+            <td>${escapeHtml(item.bodega)}</td>
+            <td>${escapeHtml(item.vista)}</td>
+            <td>${escapeHtml(item.fuente)}</td>
+            <td>
+              <span class="badge ${badge.cls}">${badge.label}</span>
+              <div class="badge-row">${verify}</div>
+              <div class="muted">${escapeHtml(item.estatus_dato)}</div>
+            </td>
+            <td><a href="${escapeHtml(item.url_anuncio)}" target="_blank" rel="noopener">Abrir</a></td>
+          </tr>
+        `;
+      }).join("");
+      inventoryEmpty.hidden = rows.length > 0;
+      renderGallery(rows);
+    }
+
+    function renderGallery(rows = inventory) {
+      galleryGrid.innerHTML = rows.map((item) => {
+        const badge = badgeInfo(item);
+        const verify = needsVerify(item) ? '<span class="badge warn">verificar</span>' : "";
+        return `
+          <article class="property-card">
+            <div class="visual-placeholder">Imagen no disponible / verificar anuncio</div>
+            <div class="property-body">
+              <span class="badge ${badge.cls}">${badge.label}</span>
+              <div class="badge-row">${verify}</div>
+              <h3 class="property-title">${escapeHtml(item.nombre_anuncio)}</h3>
+              <div class="price-line">
+                <strong>${escapeHtml(item.precio_texto)}</strong>
+                <span class="muted">${fmtM2(item.superficie_construida_m2)}</span>
+              </div>
+              <div class="muted">${fmtPriceM2(item.precio_m2_mxn)}</div>
+              <div class="facts">
+                <div class="fact"><span>Recámaras</span>${valueOrSI(item.recamaras)}</div>
+                <div class="fact"><span>Baños</span>${baths(item)}</div>
+                <div class="fact"><span>Est.</span>${valueOrSI(item.estacionamientos)}</div>
+                <div class="fact"><span>Bodega</span>${escapeHtml(item.bodega)}</div>
+                <div class="fact"><span>Vista</span>${escapeHtml(item.vista)}</div>
+                <div class="fact"><span>Grupo</span>${escapeHtml(item.grupo_duplicado)}</div>
+              </div>
+              <a class="link-button" href="${escapeHtml(item.url_anuncio)}" target="_blank" rel="noopener">Abrir anuncio</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    [typeFilter, statusFilter, groupFilter, searchFilter].forEach((control) => {
+      control.addEventListener("input", renderInventory);
+      control.addEventListener("change", renderInventory);
+    });
+
+    /* Comparables externos */
+    function renderExternals() {
+      document.querySelector("#externalRows").innerHTML = externals.map((item) => `
         <tr>
-          <td><strong>${item.id}</strong></td>
-          <td>${item.type}</td>
-          <td class="money">${item.priceText}</td>
-          <td>${number.format(item.m2)} m²</td>
-          <td>${priceM2(item.priceM2)}</td>
-          <td>${valueOrSI(item.beds)}</td>
-          <td>${baths(item)}</td>
-          <td>${valueOrSI(item.parking)}</td>
-          <td>${item.storage}</td>
-          <td>${item.source}</td>
-          <td>${badge(item)}</td>
+          <td><strong>${escapeHtml(item.id)}</strong></td>
+          <td>${escapeHtml(item.tipo_normalizado)}</td>
+          <td class="money">${escapeHtml(item.precio_texto)}</td>
+          <td>${fmtM2(item.superficie_construida_m2)}</td>
+          <td>${fmtPriceM2(item.precio_m2_mxn)}</td>
+          <td>${escapeHtml(item.fuente)}</td>
+          <td><span class="badge direct">Externo</span><div class="muted">${escapeHtml(item.estatus_dato)}</div></td>
+          <td><a href="${escapeHtml(item.url_anuncio)}" target="_blank" rel="noopener">Abrir</a></td>
         </tr>
       `).join("");
-    }
 
-    function renderAnalysis() {
-      const bars = [
-        { label: "Propuesta $4.9 M · 131 m²", value: 37405, width: 75 },
-        { label: "Media interna 131 m²", value: 37643, width: 76 },
-        { label: "Externos zona promedio", value: 39278, width: 79 },
-        { label: "Depto 152 m² interno", value: 45066, width: 91 },
-        { label: "Lofts visibles internos", value: 46361, width: 94 }
-      ];
-
-      document.querySelector("#barList").innerHTML = bars.map((bar) => `
-        <div class="bar-item">
-          <div class="bar-meta">
-            <span>${bar.label}</span>
-            <span>${priceM2(bar.value)}</span>
+      document.querySelector("#externalCards").innerHTML = externals.map((item) => `
+        <article class="external-card">
+          <span class="badge direct">Referencia externa</span>
+          <h3 class="property-title">${escapeHtml(item.nombre_anuncio)}</h3>
+          <div class="price-line">
+            <strong>${escapeHtml(item.precio_texto)}</strong>
+            <span class="muted">${fmtM2(item.superficie_construida_m2)}</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width: ${bar.width}%"></div></div>
-        </div>
-      `).join("");
-
-      document.querySelector("#externalList").innerHTML = marketData.external.map((item) => `
-        <a class="external-row" href="${item.url}" target="_blank" rel="noopener">
-          <div>
-            <strong>${item.type}</strong>
-            <p>${item.title}</p>
+          <div class="facts">
+            <div class="fact"><span>$/m²</span>${fmtPriceM2(item.precio_m2_mxn)}</div>
+            <div class="fact"><span>Recámaras</span>${valueOrSI(item.recamaras)}</div>
+            <div class="fact"><span>Baños</span>${valueOrSI(item.banos_completos)}</div>
+            <div class="fact"><span>Est.</span>${valueOrSI(item.estacionamientos)}</div>
           </div>
-          <div>
-            <span class="money">${item.priceText}</span>
-            <p>${priceM2(item.priceM2)}</p>
-          </div>
-        </a>
+          <p class="muted">${escapeHtml(item.notas)}</p>
+          <a class="link-button" href="${escapeHtml(item.url_anuncio)}" target="_blank" rel="noopener">Abrir anuncio</a>
+        </article>
       `).join("");
     }
 
+    /* Calculadora ROI */
     const roiPresets = {
       "131": { price: 4950000, m2: 131 },
       "076": { price: 3250000, m2: 76 },
@@ -1217,6 +1408,10 @@
     const costoCompra = document.querySelector("#costoCompra");
     const aniosOcupacion = document.querySelector("#aniosOcupacion");
     const precioVenta = document.querySelector("#precioVenta");
+    const utilidadOut = document.querySelector("#utilidadOut");
+    const roiSimpleOut = document.querySelector("#roiSimpleOut");
+    const roiAnualOut = document.querySelector("#roiAnualOut");
+    const precioM2Out = document.querySelector("#precioM2Out");
 
     function calculateRoi() {
       const costo = Number(costoCompra.value);
@@ -1225,20 +1420,20 @@
       const preset = roiPresets[tipoRoi.value];
 
       if (!costo || !anios || !venta || costo <= 0 || anios <= 0 || venta <= 0) {
-        document.querySelector("#utilidadOut").textContent = "S/I";
-        document.querySelector("#roiSimpleOut").textContent = "S/I";
-        document.querySelector("#roiAnualOut").textContent = "S/I";
-        document.querySelector("#precioM2Out").textContent = "S/I";
+        utilidadOut.textContent = "S/I";
+        roiSimpleOut.textContent = "S/I";
+        roiAnualOut.textContent = "S/I";
+        precioM2Out.textContent = "S/I";
         return;
       }
 
       const utilidad = venta - costo;
       const roiSimple = utilidad / costo;
       const roiAnualizado = Math.pow(venta / costo, 1 / anios) - 1;
-      document.querySelector("#utilidadOut").textContent = money.format(utilidad);
-      document.querySelector("#roiSimpleOut").textContent = percent.format(roiSimple);
-      document.querySelector("#roiAnualOut").textContent = percent.format(roiAnualizado);
-      document.querySelector("#precioM2Out").textContent = preset.m2 ? priceM2(Math.round(venta / preset.m2)) : "S/I";
+      utilidadOut.textContent = money.format(utilidad);
+      roiSimpleOut.textContent = percent.format(roiSimple);
+      roiAnualOut.textContent = percent.format(roiAnualizado);
+      precioM2Out.textContent = preset.m2 ? fmtPriceM2(Math.round(venta / preset.m2)) : "S/I";
     }
 
     tipoRoi.addEventListener("change", () => {
@@ -1255,8 +1450,8 @@
 
     [costoCompra, aniosOcupacion].forEach((input) => input.addEventListener("input", calculateRoi));
 
-    renderVerified();
-    renderAnalysis();
+    renderInventory();
+    renderExternals();
     calculateRoi();
   </script>
 </body>
